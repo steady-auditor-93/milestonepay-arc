@@ -1,0 +1,32 @@
+========================================================================
+MilestonePay on Arc — M1 demo (Arc Testnet)
+RPC: https://rpc.testnet.arc.io  chainId(expected): 5042002  USDC(ERC-20): 0x3600000000000000000000000000000000000000
+========================================================================
+[1] Ephemeral wallets generated in memory (private keys never printed/stored)
+    payer : 0x9dF45E5C94F47ed1760be0a88920961810591aE1
+    agent : 0x4F8B14eD22DAe0466F1F94edA2e8cf79574da09a
+[2] Arc Testnet reachable: chainId=5042002 block=78397728
+    payer native USDC balance: 20.000000 USDC (18-dec view)
+    payer ERC-20 USDC balance: 20.000000 USDC (6-dec view)
+    payer nonce=0  gasPrice=60.111 gwei (denominated in USDC)
+[3] Agent policy: per-payment cap = 50 USDC
+    release 1 USDC   -> ALLOWED
+    release 100 USDC -> BLOCKED by policy (no tx built)
+[4] EIP-3009 transferWithAuthorization signed (x402-style paid-API authorization)
+    from=0x9dF45E5C94F47ed1760be0a88920961810591aE1 to(agent)=0x4F8B14eD22DAe0466F1F94edA2e8cf79574da09a value=1 USDC validBefore=1797810395
+    EIP-712 digest: 0x49c28a65812f6701a0c40e7cd4031f56554b0c0cf1354bf5e7d87a6b0b4ff33d
+    signature v=27 r=0xb5e225a2748560fed8bb2e632bc6d21ad44ef746aac190f7ddd3f68098125d08 s=0x081d0b9da56e365d5f78022347ba7146ff057918c42c036dff916ac1a15420dc
+    milestone deliverable hash (example): 0x2c4f5f28004572416ae1a6bfc6e9f1ff9ee186bff2593fbcccd46956602b49e3
+[5] EIP-1559 USDC transfer built & signed locally
+    to=0x3600000000000000000000000000000000000000 transfer(agent, 1 USDC) gasLimit=100000 maxFeePerGas=120.222 gwei
+    signed tx hash: 0xb8f9f25274a69463f4dc17cb8a22ef09d1510e895ffeeb5d8a1ab295f5e2db49
+    explorer (after broadcast): https://explorer.testnet.arc.io/tx/0xb8f9f25274a69463f4dc17cb8a22ef09d1510e895ffeeb5d8a1ab295f5e2db49
+[6] BROADCAST sent: 0xb8f9f25274a69463f4dc17cb8a22ef09d1510e895ffeeb5d8a1ab295f5e2db49
+    receipt status=0x1 block=78397748 gasUsed=73950
+    agent ERC-20 USDC balance now: 1.000000 USDC
+    explorer: https://explorer.testnet.arc.io/tx/0xb8f9f25274a69463f4dc17cb8a22ef09d1510e895ffeeb5d8a1ab295f5e2db49
+[7] Existing shipped products this M1 builds on:
+    AgentPort: HTTP 200 https://steady-auditor-93.github.io/agentport/
+    x402 API: check failed (RemoteDisconnected: Remote end closed connection without response) https://steady-x402-api.1031837372.workers.dev
+    Checkout: HTTP 200 https://steady-checkout.1031837372.workers.dev
+DONE.

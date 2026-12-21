@@ -1,0 +1,5 @@
+init ok
+call 5 -> {   "escrow_id": 3,   "deliverable_hash": "0x6be79404cfebe7f9d8102ca17e1539cf98551ab8ef72b590f5e7696f744c99e9",   "tx": "0xf5b9c3e59257187115b5c35e295132c6f0dece914e7a009e68dabc129fe5bb93" }
+call 6 -> {   "escrow_id": 3,   "mode": "approve",   "tx": "0x07b0b9cd70cd7378215bc4b70eb399747b184ae702613974f273c2567dbf9b8c" }
+call 7 -> {   "role": "worker",   "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",   "tx": "0x32666032a59a5e033bc653279276fe1aac112889a0630eff9dda1d10f4f5d18a",   "token_balance_raw": "3025000000000000000000" }
+call 8 -> {   "escrow_id": 3,   "payer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",   "worker": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",   "amount_raw": "25000000000000000000",   "deadline": 1797929310,   "review_window_secs": 60,   "grace_secs": 60,   "submitted_at": 1797842921,   "deliverable_hash": "0x6be79404cfebe7f9d8102ca17e1539cf98551ab8ef72b590f5e7696f744c99e9",   "state": "Released",   "rec

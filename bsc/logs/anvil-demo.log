@@ -1,0 +1,25 @@
+payer=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 worker=0x70997970C51812dc3A010C7d01b50e0d17dc79C8 rpc=http://127.0.0.1:18545 chain=31337
+== deploy MockFET
+MockFET=0x5FbDB2315678afecb367f032d93F642f64180aa3
+== deploy MilestoneEscrowBSC
+MilestoneEscrowBSC=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+== mint 10000 mFET to payer
+mint tx 0xc244c62f7da393befbcebca051fced62acdba7bf2707a72fd268f943a18649b0
+== escrow 0: create (1500 mFET) -> proof -> approve -> withdraw
+create tx 0xe842210d088e39ac2a7bad194f7fce1737768164ef84fb9f09018baa20cf92a1
+proof tx 0xa8651c1e84c395154f1a81bef89469cc09b447742012bcc4d441d3c9e311be1e
+approve tx 0xed15401f15fdb332b148a16ae98db8118ffd79968bc0296a8124260792e77d9f
+withdraw tx 0xcbc2394f6fbce7128c91ea12c2c043ed010a6916f7210777ed5fed932c3f6188
+worker mFET balance: 1500000000000000000000 [1.5e21]
+== escrow 1: create -> proof -> auto-release after review window
+create tx 0xa276bb142950cbcb876422f33a881ead3f31bd10e4d184805774c9dbeb204df0
+autoRelease tx 0x9e9b1b49bef79b59b9b5ad394d53447436d44c22aeb219b8080676aedfdeacf3
+worker mFET balance: 3000000000000000000000 [3e21]
+== escrow 2: create -> no proof -> refund after deadline+grace
+create tx 0xa5b2201340268ab4753c3d9ce3313acd0d8e7439fe56e0d6a4c7172b9bc45644
+refund tx 0xfa40c29d13c66b366255bfd11ec6dbfc00b39d1be4a927b00e869351578df822
+payer mFET balance: 7000000000000000000000 [7e21]
+== receipt chain
+receiptCount: 6
+receiptHead:  0xcfba34643622475b3eb8f7274bd8ad634d5cb06e23b4fed251e9283e40f2e3f2
+DEMO_OK mock=0x5FbDB2315678afecb367f032d93F642f64180aa3 escrow=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512

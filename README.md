@@ -30,6 +30,24 @@ enforcement (1 USDC allowed / 100 USDC blocked at a 50 USDC cap), EIP-3009
 - `screenshots/` — demo code and run-output screenshots
 - Demo video (2:30, EN narration + subtitles): see Releases / `video.mp4`
 
+## BNB Chain / FET edition (Agent Launch)
+`bsc/` — `MilestoneEscrowBSC.sol`: pay-on-acceptance milestone escrow settled
+in an 18-decimal BEP-20 (FET on BSC). Payer locks FET against a deliverable
+hash; worker submits proof; release on payer approval or auto-release after
+the review window (silence is consent); refund after deadline + grace if no
+proof. Pull payments + hash-chained receipts. `MockFET.sol` is the testnet
+demo token. `bsc/script/demo.sh` deploys both and runs fund → proof →
+approve → withdraw plus auto-release and refund paths.
+
+`mcp/` — MCP server exposing the escrow as agent tools (`create_escrow`,
+`submit_proof`, `release`, `withdraw`, `status`) over stdio JSON-RPC, plus a
+Fetch.ai uAgent integration example. See `mcp/README.md`.
+
+Status: contracts compile (solc 0.8.24); full flow rehearsed end-to-end on a
+local EVM with the exact demo script (`bsc/logs/anvil-demo.log`, MCP session
+in `bsc/logs/mcp-test2.log`). BSC testnet deployment uses the same script;
+tx hashes will be added here once broadcast.
+
 ## Honest status
 Solo founder; no users, no revenue, no partnerships yet for MilestonePay
 itself. The Arc payment core is demonstrable today (above); the full escrow
